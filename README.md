@@ -14,14 +14,14 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 ## The trouble with your agent
 
 <p align="center">
-<a href="https://github.com/aman99dex/durable-agent-team"><img width="338" src="assets/cards/durable-agent-team.svg" alt="It crashes, so I built Durable Agent Team"></a>
-<a href="https://github.com/aman99dex/agent-approval-gate"><img width="338" src="assets/cards/agent-approval-gate.svg" alt="It spends money, so I built Agent Approval Gate"></a>
-<a href="https://github.com/aman99dex/agent-code-sandbox"><img width="338" src="assets/cards/agent-code-sandbox.svg" alt="It runs wild code, so I built Agent Code Sandbox"></a>
-<a href="https://github.com/aman99dex/postgres-mcp-raw"><img width="338" src="assets/cards/postgres-mcp-raw.svg" alt="It has your database, so I built Postgres MCP"></a>
-<a href="https://github.com/aman99dex/Agentic_Memory"><img width="338" src="assets/cards/Agentic_Memory.svg" alt="It forgets, so I built Agentic Memory"></a>
-<a href="https://github.com/aman99dex/trajectory-eval-gate"><img width="338" src="assets/cards/trajectory-eval-gate.svg" alt="It skips steps, so I built Trajectory Eval Gate"></a>
-<a href="https://github.com/aman99dex/llm-cost-gateway"><img width="338" src="assets/cards/llm-cost-gateway.svg" alt="It burns cash, so I built LLM Cost Gateway"></a>
-<a href="https://github.com/aman99dex/orbis"><img width="338" src="assets/cards/orbis.svg" alt="It can't see your notes, so I built Orbis"></a>
+<a href="https://github.com/aman99dex/durable-agent-team"><img width="410" src="assets/cards/durable-agent-team.svg" alt="It crashes, so I built Durable Agent Team"></a>
+<a href="https://github.com/aman99dex/agent-approval-gate"><img width="410" src="assets/cards/agent-approval-gate.svg" alt="It spends money, so I built Agent Approval Gate"></a>
+<a href="https://github.com/aman99dex/agent-code-sandbox"><img width="410" src="assets/cards/agent-code-sandbox.svg" alt="It runs wild code, so I built Agent Code Sandbox"></a>
+<a href="https://github.com/aman99dex/postgres-mcp-raw"><img width="410" src="assets/cards/postgres-mcp-raw.svg" alt="It has your database, so I built Postgres MCP"></a>
+<a href="https://github.com/aman99dex/Agentic_Memory"><img width="410" src="assets/cards/Agentic_Memory.svg" alt="It forgets, so I built Agentic Memory"></a>
+<a href="https://github.com/aman99dex/trajectory-eval-gate"><img width="410" src="assets/cards/trajectory-eval-gate.svg" alt="It skips steps, so I built Trajectory Eval Gate"></a>
+<a href="https://github.com/aman99dex/llm-cost-gateway"><img width="410" src="assets/cards/llm-cost-gateway.svg" alt="It burns cash, so I built LLM Cost Gateway"></a>
+<a href="https://github.com/aman99dex/orbis"><img width="410" src="assets/cards/orbis.svg" alt="It can't see your notes, so I built Orbis"></a>
 </p>
 
 <details>
