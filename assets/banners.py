@@ -147,14 +147,22 @@ PROBLEMS = {  # card headline on the profile, in reading order
     "Agentic_Memory": "It forgets", "trajectory-eval-gate": "It skips steps",
     "llm-cost-gateway": "It burns cash", "orbis": "It can't see your notes",
 }
-STACK = (
-    ("Agents", "LangGraph", "Temporal", "MCP", "Claude", "Twilio"),
-    ("Backend", "Python", "Go", "FastAPI", "Kafka", "Redis"),
-    ("Data", "Postgres", "pgvector", "MongoDB", "SQLite"),
-    ("Apps", "TypeScript", "React", "Kotlin", "C++"),
-    ("Running it", "AWS", "Docker", "OpenTelemetry"),
+STACK = (  # one metro line each: name, colour, stations. Twelve stations fill both layouts.
+    ("Agents", "#FF9A4D", "LangGraph", "LangChain", "Deep Agents", "MCP", "Temporal", "Claude",
+     "Agent SDK", "OpenAI", "Bedrock", "Ollama", "gVisor", "n8n"),
+    ("Backend", "#FFC21F", "Python", "Go", "FastAPI", "Pydantic", "Kafka", "Redis",
+     "SQS", "SSE", "JSON-RPC", "APScheduler", "Kotlin", "C++"),
+    ("Data and documents", "#63D2F1", "DocumentDB", "MongoDB", "Postgres", "pgvector", "MySQL", "SQLite",
+     "S3", "Neo4j", "PaddleOCR", "LlamaParse", "Cloud Vision", "PyMuPDF"),
+    ("Cloud and edge", "#A9C4FF", "AWS ECS", "ECR", "CodeBuild", "SSM", "CloudWatch", "Cloud Map",
+     "Docker", "Kong", "Lua", "Secrets Manager", "nginx", "GitHub Actions"),
+    ("Integrations", "#F2A8DC", "Zoho", "SAP", "Xero", "QuickBooks", "NetSuite", "Oracle Fusion",
+     "Twilio", "Nylas", "ElevenLabs", "Deepgram", "Freshdesk", "SharePoint"),
+    ("Frontend", "#7ADB95", "TypeScript", "React", "Next.js", "Vite", "Tailwind", "Material UI",
+     "Auth0", "Zod", "TanStack", "Recharts", "Ant Design", "GrowthBook"),
+    ("Quality and ops", "#CDB2FF", "pytest", "Hypothesis", "Vitest", "Playwright", "MSW", "Ruff",
+     "Semgrep", "Jaeger", "Grafana", "Prometheus", "Coralogix", "OpenTelemetry"),
 )
-
 
 def fitted(s, size, face):
     """The largest size up to `size` at which `s` fits between the margins."""
@@ -171,13 +179,34 @@ def banner(name, tagline, colour, draw, tall=0):
     return out.replace('fill="#FFC21F"/>', f'fill="{colour}"/>', 1)
 
 
-def stack():
-    rows, y = [], 78
-    for name, *items in STACK:
-        rows.append(text(name, 53, y, 34, fill=YELLOW))
-        rows.append(text(",  ".join(items), 290, y, 34, fill=PAPER))
-        y += 66
-    out = svg(W, y - 24, "\n".join(rows)).replace(f'fill="{YELLOW}"/>', f'fill="{INK}"/>', 1)
+def stack(width, per_row, size):
+    """A metro map: every group is a line, every technology a station. A line longer than
+    `per_row` turns round and runs back underneath."""
+    parts, left, y, gap = [], 57, 40, 4.4 * size
+    step = (width - 2 * left) / per_row
+    for name, colour, *stops in STACK:
+        y += 2.3 * size
+        parts.append(text(name, left, y, 1.45 * size, BOLD, fill=colour))
+        y += 1.55 * size
+        at = []
+        for i in range(len(stops)):
+            row, col = divmod(i, per_row)
+            at.append((left + step * ((per_row - 1 - col if row % 2 else col) + .5), y + row * gap / 1.35))
+        d = f"M{at[0][0]:.0f} {at[0][1]:.0f}"
+        for (x0, y0), (x1, y1) in zip(at, at[1:]):
+            if y0 == y1:
+                d += f"H{x1:.0f}"
+            else:  # the turn: out to the side, down, and back in
+                side = 1 if x0 > width / 2 else -1
+                r = (y1 - y0) / 2
+                out = left + step / 2 - r - 25  # past the last label, inside the panel
+                d += f"h{side*out:.0f}a{r:.0f} {r:.0f} 0 0 {1 if side > 0 else 0} 0 {2*r:.0f}h{-side*out:.0f}"
+        parts.append(f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{size*.34:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+        for (x, cy), stop_name in zip(at, stops):
+            parts.append(f'<circle cx="{x:.0f}" cy="{cy:.0f}" r="{size*.36:.1f}" fill="{INK}" stroke="{PAPER}" stroke-width="{size*.17:.1f}"/>')
+            parts.append(text(stop_name, x, cy + 1.45 * size, size, fill=PAPER, anchor="middle"))
+        y = at[-1][1] + 1.7 * size
+    out = svg(width, round(y + 40), "\n".join(parts)).replace(f'fill="{YELLOW}"/>', f'fill="{INK}"/>', 1)
     return out.replace("Aman Gupta. I build AI agents that take a crash and keep going.", "What I work with")
 
 
@@ -192,4 +221,5 @@ if __name__ == "__main__":
             name, _, colour, draw = BANNERS[repo]
             card = banner(problem, f"so I built {name}", colour, draw, 530)
             (here / "cards" / f"{repo}.svg").write_text(card, encoding="utf-8", newline="\n")
-        (here / "stack.svg").write_text(stack(), encoding="utf-8", newline="\n")
+        (here / "stack.svg").write_text(stack(1000, 6, 20), encoding="utf-8", newline="\n")
+        (here / "stack-narrow.svg").write_text(stack(640, 4, 21), encoding="utf-8", newline="\n")

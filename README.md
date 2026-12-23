@@ -50,7 +50,10 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 ## What I work with
 
 <p>
-<img width="100%" src="assets/stack.svg" alt="Agents: LangGraph, Temporal, MCP, Claude, Twilio. Backend: Python, Go, FastAPI, Kafka, Redis. Data: Postgres, pgvector, MongoDB, SQLite. Apps: TypeScript, React, Kotlin, C++. Running it: AWS, Docker, OpenTelemetry.">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/stack-narrow.svg">
+  <img width="100%" src="assets/stack.svg" alt="Agents: LangGraph, LangChain, Deep Agents, MCP, Temporal, Claude, Agent SDK, OpenAI, Bedrock, Ollama, gVisor, n8n. Backend: Python, Go, FastAPI, Pydantic, Kafka, Redis, SQS, SSE, JSON-RPC, APScheduler, Kotlin, C++. Data and documents: DocumentDB, MongoDB, Postgres, pgvector, MySQL, SQLite, S3, Neo4j, PaddleOCR, LlamaParse, Cloud Vision, PyMuPDF. Cloud and edge: AWS ECS, ECR, CodeBuild, SSM, CloudWatch, Cloud Map, Docker, Kong, Lua, Secrets Manager, nginx, GitHub Actions. Integrations: Zoho, SAP, Xero, QuickBooks, NetSuite, Oracle Fusion, Twilio, Nylas, ElevenLabs, Deepgram, Freshdesk, SharePoint. Frontend: TypeScript, React, Next.js, Vite, Tailwind, Material UI, Auth0, Zod, TanStack, Recharts, Ant Design, GrowthBook. Quality and ops: pytest, Hypothesis, Vitest, Playwright, MSW, Ruff, Semgrep, Jaeger, Grafana, Prometheus, Coralogix, OpenTelemetry.">
+</picture>
 </p>
 
 Also contributing to cloud-native and AI infra projects, and sparring with LeetCode and Codeforces.
