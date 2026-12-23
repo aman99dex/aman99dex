@@ -11,7 +11,22 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 
 **By night** I take apart everything that goes wrong with AI agents and build the fix, usually from scratch and always with tests that try to break it.
 
-## Everything that can go wrong with an agent, and what I built for it
+## The trouble with your agent
+
+<p align="center">
+<a href="https://github.com/aman99dex/durable-agent-team"><img width="338" src="assets/cards/durable-agent-team.svg" alt="It crashes, so I built Durable Agent Team"></a>
+<a href="https://github.com/aman99dex/agent-approval-gate"><img width="338" src="assets/cards/agent-approval-gate.svg" alt="It spends money, so I built Agent Approval Gate"></a>
+<a href="https://github.com/aman99dex/agent-code-sandbox"><img width="338" src="assets/cards/agent-code-sandbox.svg" alt="It runs wild code, so I built Agent Code Sandbox"></a>
+<a href="https://github.com/aman99dex/postgres-mcp-raw"><img width="338" src="assets/cards/postgres-mcp-raw.svg" alt="It has your database, so I built Postgres MCP"></a>
+<a href="https://github.com/aman99dex/Agentic_Memory"><img width="338" src="assets/cards/Agentic_Memory.svg" alt="It forgets, so I built Agentic Memory"></a>
+<a href="https://github.com/aman99dex/trajectory-eval-gate"><img width="338" src="assets/cards/trajectory-eval-gate.svg" alt="It skips steps, so I built Trajectory Eval Gate"></a>
+<a href="https://github.com/aman99dex/llm-cost-gateway"><img width="338" src="assets/cards/llm-cost-gateway.svg" alt="It burns cash, so I built LLM Cost Gateway"></a>
+<a href="https://github.com/aman99dex/orbis"><img width="338" src="assets/cards/orbis.svg" alt="It can't see your notes, so I built Orbis"></a>
+</p>
+
+<details>
+<summary><b>How each one works, in words</b></summary>
+<br>
 
 | Your agent… | So I built |
 |:---|:---|
@@ -22,40 +37,21 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 | **forgets everything you told it** | [**Agentic Memory**](https://github.com/aman99dex/Agentic_Memory)<br>Remembers every turn by itself, replaces facts that changed, and never mixes up two projects. <br>`Python` `pgvector` `SQLite` |
 | **gives the right answer the wrong way** | [**Trajectory Eval Gate**](https://github.com/aman99dex/trajectory-eval-gate)<br>Fails the pull request when the agent skips an approval or reorders its steps, even if the final answer still looks perfect. <br>`Python` `GitHub Actions` |
 | **burns through the budget** | [**LLM Cost Gateway**](https://github.com/aman99dex/llm-cost-gateway)<br>Routes, caches, breaks circuits and prices every request. Then it measures what routing really saves, including when the answer is "not much". <br>`Go` `OpenTelemetry` |
+| **can't see your notes** | [**Orbis**](https://github.com/aman99dex/orbis)<br>One place for notes, PDFs and pages that you *and* your coding agents can read. Plain folder, orbit graph, built-in MCP server, Windows and macOS releases. <br>`Go` `Wails` `MCP` |
 
-## No cloud required
+</details>
 
-- [**Orbis**](https://github.com/aman99dex/orbis): one place for your notes, PDFs and pages that both you *and* your coding agents can read. Plain folder, orbit graph, built-in MCP server, Windows and macOS releases. `Go`
+## Also built, no cloud required
+
 - [**Obligo**](https://github.com/aman99dex/Obligo): tells you what your *deployment* legally owes under SSPL, BSL, AGPL and friends, not just which licenses you have. On PyPI. `Python`
 - [**RelayMesh**](https://github.com/aman99dex/relaymesh) (in progress): an encrypted Android messenger that hops phone to phone when there's no signal. `Kotlin`
 - [**p2p**](https://github.com/aman99dex/Decentralised-P2P-File-Sharing) (in progress): `p2p send ./photos`, share a code, done. No account, and nobody in between can read your files. `Go`
 
-## What I reach for
+## What I work with
 
-**Agents**<br>
-![LangGraph](https://img.shields.io/badge/LangGraph-17122B?style=flat-square&logo=langchain&logoColor=FFC21F)
-![Temporal](https://img.shields.io/badge/Temporal-17122B?style=flat-square&logo=temporal&logoColor=FFC21F)
-![MCP](https://img.shields.io/badge/MCP-17122B?style=flat-square&logo=modelcontextprotocol&logoColor=FFC21F)
-![Claude](https://img.shields.io/badge/Claude-17122B?style=flat-square&logo=anthropic&logoColor=FFC21F)
-![Twilio](https://img.shields.io/badge/Twilio-17122B?style=flat-square&logo=twilio&logoColor=FFC21F)
-
-**Backend**<br>
-![Python](https://img.shields.io/badge/Python-17122B?style=flat-square&logo=python&logoColor=FFC21F)
-![Go](https://img.shields.io/badge/Go-17122B?style=flat-square&logo=go&logoColor=FFC21F)
-![FastAPI](https://img.shields.io/badge/FastAPI-17122B?style=flat-square&logo=fastapi&logoColor=FFC21F)
-![Kafka](https://img.shields.io/badge/Kafka-17122B?style=flat-square&logo=apachekafka&logoColor=FFC21F)
-![Postgres](https://img.shields.io/badge/Postgres-17122B?style=flat-square&logo=postgresql&logoColor=FFC21F)
-![MongoDB](https://img.shields.io/badge/MongoDB-17122B?style=flat-square&logo=mongodb&logoColor=FFC21F)
-![Redis](https://img.shields.io/badge/Redis-17122B?style=flat-square&logo=redis&logoColor=FFC21F)
-
-**Everything around it**<br>
-![TypeScript](https://img.shields.io/badge/TypeScript-17122B?style=flat-square&logo=typescript&logoColor=FFC21F)
-![React](https://img.shields.io/badge/React-17122B?style=flat-square&logo=react&logoColor=FFC21F)
-![Kotlin](https://img.shields.io/badge/Kotlin-17122B?style=flat-square&logo=kotlin&logoColor=FFC21F)
-![C++](https://img.shields.io/badge/C%2B%2B-17122B?style=flat-square&logo=cplusplus&logoColor=FFC21F)
-![AWS](https://img.shields.io/badge/AWS-17122B?style=flat-square&logo=amazonwebservices&logoColor=FFC21F)
-![Docker](https://img.shields.io/badge/Docker-17122B?style=flat-square&logo=docker&logoColor=FFC21F)
-![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-17122B?style=flat-square&logo=opentelemetry&logoColor=FFC21F)
+<p>
+<img width="100%" src="assets/stack.svg" alt="Agents: LangGraph, Temporal, MCP, Claude, Twilio. Backend: Python, Go, FastAPI, Kafka, Redis. Data: Postgres, pgvector, MongoDB, SQLite. Apps: TypeScript, React, Kotlin, C++. Running it: AWS, Docker, OpenTelemetry.">
+</p>
 
 Also contributing to cloud-native and AI infra projects, and sparring with LeetCode and Codeforces.
 

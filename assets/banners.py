@@ -1,13 +1,13 @@
-"""Banners for the pinned repos, in the style of the profile header. One colour and one
-drawing per project; the drawing shows what the project does.
+"""Project drawings in the style of the profile header: one colour and one drawing each.
 
-    uv run --with fonttools assets/banners.py OUT_DIR
+    uv run --with fonttools assets/banners.py            # cards and stack panel for the profile
+    uv run --with fonttools assets/banners.py OUT_DIR    # banners for the project repos
 """
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from build import BLUE, BOLD, INK, PAPER, RED, cross, done, gate, group, line, svg, text
+from build import BLUE, BOLD, INK, PAPER, RED, YELLOW, cross, done, gate, group, line, svg, text
 
 W, L = 1000, 29  # canvas width, label size
 
@@ -104,6 +104,33 @@ def orbis():
     ]
 
 
+def sandbox():
+    y = 350
+    exits = (("the network", y - 60), ("your files", y))
+    return 480, [
+        f'<rect x="250" y="{y-95}" width="330" height="190" rx="16" fill="none" stroke="{INK}" stroke-width="9"/>',
+        label("AI code", 57, y - 36, anchor="start"), line(f"M70 {y}H290", INK, .2, .6), dot(70, y),
+        label("gVisor", 370, y + 10),
+        *[part for i, (s, e) in enumerate(exits) for part in (
+            line(f"M450 {e}H560", INK, .8 + i * .5, .3),
+            group(1.1 + i * .5, cross(580, e, 14), label(s, 630, e + 10, RED, "start")))],
+        line(f"M450 {y+60}H690", BLUE, 2, .5),
+        group(2.5, done(712, y + 60), label("just the result", 755, y + 70, BLUE, "start")),
+    ]
+
+
+def trajectory():
+    a, b, xs = 320, 412, (330, 520, 710)
+    return 480, [
+        label("golden run", 57, a + 10, anchor="start"), line(f"M{xs[0]} {a}H{xs[2]}", BLUE, .2, .8),
+        *[dot(x, a, BLUE) for x in xs],
+        *[label(s, x, a - 34) for s, x in zip(("look up", "approve", "refund"), xs)],
+        label("your PR", 57, b + 10, anchor="start"), line(f"M{xs[0]} {b}H{xs[2]}", INK, 1.2, .8),
+        dot(xs[0], b), dot(xs[2], b), group(1.6, cross(xs[1], b)),
+        group(2.1, label("PR blocked", 943, b + 10, RED, "end")),
+    ]
+
+
 BANNERS = {
     "durable-agent-team": ("Durable Agent Team", "Kill the worker. The work carries on.", "#FF9A4D", durable),
     "Agentic_Memory": ("Agentic Memory", "Your agent remembers, and changes its mind.", "#63D2F1", memory),
@@ -111,7 +138,22 @@ BANNERS = {
     "postgres-mcp-raw": ("Postgres MCP", "The database enforces the rules, not the prompt.", "#A9C4FF", postgres),
     "llm-cost-gateway": ("LLM Cost Gateway", "Every request routed, backed up and priced.", "#7ADB95", gateway),
     "orbis": ("Orbis", "One folder that you and your agents both read.", "#CDB2FF", orbis),
+    "agent-code-sandbox": ("Agent Code Sandbox", "Run the code. Keep the machine.", "#F2A8DC", sandbox),
+    "trajectory-eval-gate": ("Trajectory Eval Gate", "Right answer, wrong steps: the build fails.", "#D9DE5A", trajectory),
 }
+PROBLEMS = {  # card headline on the profile, in reading order
+    "durable-agent-team": "It crashes", "agent-approval-gate": "It spends money",
+    "agent-code-sandbox": "It runs wild code", "postgres-mcp-raw": "It has your database",
+    "Agentic_Memory": "It forgets", "trajectory-eval-gate": "It skips steps",
+    "llm-cost-gateway": "It burns cash", "orbis": "It can't see your notes",
+}
+STACK = (
+    ("Agents", "LangGraph", "Temporal", "MCP", "Claude", "Twilio"),
+    ("Backend", "Python", "Go", "FastAPI", "Kafka", "Redis"),
+    ("Data", "Postgres", "pgvector", "MongoDB", "SQLite"),
+    ("Apps", "TypeScript", "React", "Kotlin", "C++"),
+    ("Running it", "AWS", "Docker", "OpenTelemetry"),
+)
 
 
 def fitted(s, size, face):
@@ -120,13 +162,34 @@ def fitted(s, size, face):
     return min(size, (W - 110) * upm / sum(hmtx[cmap[ord(c)]][0] for c in s))
 
 
-def banner(name, tagline, colour, draw):
+def banner(name, tagline, colour, draw, tall=0):
     height, parts = draw()
+    if tall:  # cards share one height, so they line up in a grid
+        parts, height = [f'<g transform="translate(0 {(tall-height)/2:.0f})">', *parts, "</g>"], tall
     out = svg(W, height, "\n".join([text(name, 53, 150, fitted(name, 150, BOLD), BOLD), text(tagline, 57, 212, 38), *parts]))
     out = out.replace("Aman Gupta. I build AI agents that take a crash and keep going.", escape(f"{name}. {tagline}"))
     return out.replace('fill="#FFC21F"/>', f'fill="{colour}"/>', 1)
 
 
+def stack():
+    rows, y = [], 78
+    for name, *items in STACK:
+        rows.append(text(name, 53, y, 34, fill=YELLOW))
+        rows.append(text(",  ".join(items), 290, y, 34, fill=PAPER))
+        y += 66
+    out = svg(W, y - 24, "\n".join(rows)).replace(f'fill="{YELLOW}"/>', f'fill="{INK}"/>', 1)
+    return out.replace("Aman Gupta. I build AI agents that take a crash and keep going.", "What I work with")
+
+
 if __name__ == "__main__":
-    for repo, spec in BANNERS.items():
-        Path(sys.argv[1], f"{repo}.svg").write_text(banner(*spec), encoding="utf-8", newline="\n")
+    if sys.argv[1:]:
+        for repo, spec in BANNERS.items():
+            Path(sys.argv[1], f"{repo}.svg").write_text(banner(*spec), encoding="utf-8", newline="\n")
+    else:
+        here = Path(__file__).parent
+        (here / "cards").mkdir(exist_ok=True)
+        for repo, problem in PROBLEMS.items():
+            name, _, colour, draw = BANNERS[repo]
+            card = banner(problem, f"so I built {name}", colour, draw, 530)
+            (here / "cards" / f"{repo}.svg").write_text(card, encoding="utf-8", newline="\n")
+        (here / "stack.svg").write_text(stack(), encoding="utf-8", newline="\n")
