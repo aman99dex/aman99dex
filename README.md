@@ -19,6 +19,8 @@
 |---|---|---|
 | [**Orbis**](https://github.com/aman99dex/orbis) | Local-first context store for you *and* your coding agents: notes, PDFs and pages in a plain folder, an orbit graph and a built-in MCP server. Win/macOS releases. | Go · Wails · MCP |
 | [**Agentic Memory**](https://github.com/aman99dex/Agentic_Memory) | Long-term memory for LLM agents. It saves every turn on its own, updates facts that change, keeps projects separate and briefs each new session. | Python · pgvector · SQLite |
+| [**Durable Agent Team**](https://github.com/aman99dex/durable-agent-team) | Researcher, Coder and Reviewer agents that survive crashes and wait days for a human's sign-off. Typed handoffs, sandboxed code, approval tied to the exact version. | Python · Temporal · LangGraph |
+| [**LLM Cost Gateway**](https://github.com/aman99dex/llm-cost-gateway) | OpenAI-compatible gateway with learned routing, circuit breakers, caching and a cost record per request, plus honest measurements of what routing really saves. | Go · OpenTelemetry |
 | [**Obligo**](https://github.com/aman99dex/Obligo) | License scanner that checks what your *deployment* actually obliges you to do (SSPL, BSL, AGPL…), not just the license names. On PyPI. | Python |
 | [**RelayMesh**](https://github.com/aman99dex/relaymesh) 🚧 | E2E-encrypted Android messenger that falls back to phone-to-phone BLE / Wi-Fi Aware mesh when there's no signal. | Kotlin |
 | [**p2p**](https://github.com/aman99dex/Decentralised-P2P-File-Sharing) 🚧 | `p2p send ./photos` → share a code → encrypted direct transfer. No account, no server. | Go |
