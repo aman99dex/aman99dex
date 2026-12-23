@@ -112,6 +112,7 @@ def narrow():
     ]))
 
 
-here = Path(__file__).parent
-(here / "header.svg").write_text(wide(), encoding="utf-8", newline="\n")
-(here / "header-narrow.svg").write_text(narrow(), encoding="utf-8", newline="\n")
+if __name__ == "__main__":
+    here = Path(__file__).parent
+    (here / "header.svg").write_text(wide(), encoding="utf-8", newline="\n")
+    (here / "header-narrow.svg").write_text(narrow(), encoding="utf-8", newline="\n")
