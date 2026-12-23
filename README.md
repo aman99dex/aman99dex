@@ -1,7 +1,9 @@
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="assets/header-narrow.svg">
   <img width="100%" src="assets/header.svg" alt="Aman Gupta. I build AI agents that take a crash and keep going. An agent run saves a checkpoint, its process is killed, a new worker resumes from the same step, waits days for a human, and finishes.">
 </picture>
+</p>
 
 Anyone can demo an agent. I build the ones you can leave alone with a customer, a database and a budget.
 
