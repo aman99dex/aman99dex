@@ -7,6 +7,8 @@
 
 Anyone can demo an agent. I build the ones you can leave alone with a customer, a database and a budget.
 
+**[Can you kill my agent?](https://aman99dex.github.io/?play)** You get 90 seconds and five ways to stop it. The rest of my work is at [aman99dex.github.io](https://aman99dex.github.io).
+
 **By day** I co-own an in-house agent framework and build an AI collections product end to end. My agents read the inbox, pick up the phone, chase the overdue invoice, reconcile the payment and sync the ERP. I work on every layer of it: LangGraph and MCP tools, Kafka, FastAPI, MongoDB, AWS, and the React screens on top.
 
 **By night** I take apart everything that goes wrong with AI agents and build the fix, usually from scratch and always with tests that try to break it.
