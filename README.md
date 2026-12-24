@@ -49,6 +49,13 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 - [**RelayMesh**](https://github.com/aman99dex/relaymesh) (in progress): an encrypted Android messenger that hops phone to phone when there's no signal. `Kotlin`
 - [**p2p**](https://github.com/aman99dex/Decentralised-P2P-File-Sharing) (in progress): `p2p send ./photos`, share a code, done. No account, and nobody in between can read your files. `Go`
 
+## Open source
+
+Contributor to [**OpenTelemetry**](https://opentelemetry.io), the CNCF standard for tracing and metrics:
+
+- [**opentelemetry-go-compile-contrib**](https://github.com/open-telemetry/opentelemetry-go-compile-contrib/commits/main/?author=aman99dex): tracing AI calls in Go apps without touching their code. `Go`
+- [**opentelemetry-go**](https://github.com/open-telemetry/opentelemetry-go/commits/main/?author=aman99dex): the official Go SDK. `Go`
+
 ## What I work with
 
 | Area | Tools |
@@ -62,7 +69,7 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 | **Quality and ops** | `pytest` `Hypothesis` `Vitest` `Playwright` `MSW` `Ruff` `Semgrep` `Jaeger` `Grafana` `Prometheus` `Coralogix` `OpenTelemetry` |
 | **Up next** | `Keycloak` `Traefik` `SQLAlchemy` `Alembic` `asyncpg` `React Flow` `CEL` `Testcontainers` `mypy` `Import Linter` `React Router` `Mailpit` |
 
-Also contributing to cloud-native and AI infra projects, and sparring with LeetCode and Codeforces.
+Also sparring with LeetCode and Codeforces.
 
 ## Come argue with me about agents
 
