@@ -46,8 +46,8 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 ## Also built, no cloud required
 
 - [**Obligo**](https://github.com/aman99dex/Obligo): tells you what your *deployment* legally owes under SSPL, BSL, AGPL and friends, not just which licenses you have. On PyPI. `Python`
-- [**RelayMesh**](https://github.com/aman99dex/relaymesh) (in progress): an encrypted Android messenger that hops phone to phone when there's no signal. `Kotlin`
-- [**p2p**](https://github.com/aman99dex/Decentralised-P2P-File-Sharing) (in progress): `p2p send ./photos`, share a code, done. No account, and nobody in between can read your files. `Go`
+- [**RelayMesh**](https://github.com/aman99dex/relaymesh) (working prototype): an encrypted Android messenger that hops phone to phone when there's no signal. `Kotlin`
+- [**p2p**](https://github.com/aman99dex/Decentralised-P2P-File-Sharing): `p2p send ./photos`, share a code, done. No account, and nobody in between can read your files. `Go`
 
 ## Open source
 
