@@ -45,6 +45,7 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 
 ## Also built, no cloud required
 
+- [**Night Post**](https://github.com/aman99dex/night-post): learn computer science by running a post office. You write Python and a dark 3D valley lights up, or you open the workshop and fix real C++, Rust and Go. It runs on a Python interpreter I built for it. [Play it](https://aman99dex.github.io/night-post/). `TypeScript` `three.js`
 - [**Obligo**](https://github.com/aman99dex/Obligo): tells you what your *deployment* legally owes under SSPL, BSL, AGPL and friends, not just which licenses you have. On PyPI. `Python`
 - [**RelayMesh**](https://github.com/aman99dex/relaymesh) (working prototype): an encrypted Android messenger that hops phone to phone when there's no signal. `Kotlin`
 - [**p2p**](https://github.com/aman99dex/Decentralised-P2P-File-Sharing): `p2p send ./photos`, share a code, done. No account, and nobody in between can read your files. `Go`
