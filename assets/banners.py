@@ -56,7 +56,7 @@ def approval():
     return 470, [
         line(f"M70 {y}H330", INK, .2, .7), dot(70, y),
         label("agent wants to", 57, y - 78, anchor="start"), label("send a $250 credit", 57, y - 42, anchor="start"),
-        group(.9, gate(355, y), label("asks on Slack", 355, y + 60)),
+        group(.9, gate(355, y), label("asks a human", 355, y + 60)),
         group(1.5, f'<path d="M400 {y}H650" stroke="{INK}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 24" fill="none"/>',
               label("3 days later", 525, y - 42)),
         group(2.4, dot(690, y, BLUE), label("approved", 690, y + 60, BLUE)),

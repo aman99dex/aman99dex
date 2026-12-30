@@ -33,13 +33,13 @@ Anyone can demo an agent. I build the ones you can leave alone with a customer, 
 | Your agent… | So I built |
 |:---|:---|
 | **dies halfway through the job** | [**Durable Agent Team**](https://github.com/aman99dex/durable-agent-team)<br>Kill the worker mid-review and another one picks up at the same step. Three agents, one human sign-off, and approval that only counts for the exact code you saw. <br>`Python` `Temporal` `LangGraph` |
-| **wants to spend your money** | [**Agent Approval Gate**](https://github.com/aman99dex/agent-approval-gate)<br>It stops, asks a human on Slack, and carries on days later from the exact same step. Edit the audit log and it shows. <br>`Python` `LangGraph` `SQLite` |
+| **wants to spend your money** | [**Agent Approval Gate**](https://github.com/aman99dex/agent-approval-gate)<br>It stops, asks a human, and carries on days later from the exact same step. Edit the audit log and it shows. <br>`Python` `LangGraph` `SQLite` |
 | **runs code it made up a second ago** | [**Agent Code Sandbox**](https://github.com/aman99dex/agent-code-sandbox)<br>A throwaway gVisor box with no network and no host files. Its test suite is a list of escape attempts. <br>`Python` `gVisor` `Docker` |
 | **has your database password** | [**Postgres MCP**](https://github.com/aman99dex/postgres-mcp-raw)<br>MCP written straight on JSON-RPC, no SDK. A read-only agent can't write even if every check in my code fails, because Postgres itself says no. <br>`Go` `Postgres` `MCP` |
 | **forgets everything you told it** | [**Agentic Memory**](https://github.com/aman99dex/Agentic_Memory)<br>Remembers every turn by itself, replaces facts that changed, and never mixes up two projects. <br>`Python` `pgvector` `SQLite` |
 | **gives the right answer the wrong way** | [**Trajectory Eval Gate**](https://github.com/aman99dex/trajectory-eval-gate)<br>Fails the pull request when the agent skips an approval or reorders its steps, even if the final answer still looks perfect. <br>`Python` `GitHub Actions` |
 | **burns through the budget** | [**LLM Cost Gateway**](https://github.com/aman99dex/llm-cost-gateway)<br>Routes, caches, breaks circuits and prices every request. Then it measures what routing really saves, including when the answer is "not much". <br>`Go` `OpenTelemetry` |
-| **can't see your notes** | [**Orbis**](https://github.com/aman99dex/orbis)<br>One place for notes, PDFs and pages that you *and* your coding agents can read. Plain folder, orbit graph, built-in MCP server, Windows and macOS releases. <br>`Go` `Wails` `MCP` |
+| **can't see your notes** | [**Orbis**](https://github.com/aman99dex/orbis)<br>One place for notes, PDFs and pages that you *and* your coding agents can read. Plain folder, orbit graph, built-in MCP server, Windows and macOS releases. <br>`Rust` `Tauri` `MCP` |
 
 </details>
 
